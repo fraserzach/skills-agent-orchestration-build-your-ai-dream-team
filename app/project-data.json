@@ -1,0 +1,48 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Mobile",
+      "owner": "Maya Chen",
+      "status": "Active",
+      "recentActivity": "Released build 2.4.1 yesterday",
+      "priority": "High",
+      "description": "A faster mobile experience for field teams.",
+      "team": "Mobile",
+      "nextMilestone": "Offline mode beta",
+      "completionPercent": 72
+    },
+    {
+      "name": "Northstar Analytics",
+      "owner": "Jordan Ellis",
+      "status": "Planning",
+      "recentActivity": "Discovery workshop scheduled for Friday",
+      "priority": "Critical",
+      "description": "A shared reporting workspace for product decisions.",
+      "team": "Data",
+      "nextMilestone": "Approve technical brief",
+      "completionPercent": 28
+    },
+    {
+      "name": "Beacon Design System",
+      "owner": "Priya Nair",
+      "status": "Active",
+      "recentActivity": "Added 12 accessible components this week",
+      "priority": "Medium",
+      "description": "Reusable foundations for consistent, inclusive interfaces.",
+      "team": "Experience",
+      "nextMilestone": "Publish component documentation",
+      "completionPercent": 84
+    },
+    {
+      "name": "Legacy API Sunset",
+      "owner": "Sam Rivera",
+      "status": "Paused",
+      "recentActivity": "Migration review completed 5 days ago",
+      "priority": "Low",
+      "description": "A controlled retirement plan for the first-generation API.",
+      "team": "Platform",
+      "nextMilestone": "Resume partner migration",
+      "completionPercent": 45
+    }
+  ]
+}

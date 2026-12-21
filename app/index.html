@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">Team overview</p>
+      <h1>Project Pulse</h1>
+      <p>See what is moving, what needs attention, and who is leading the work.</p>
+    </header>
+
+    <main class="dashboard" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Current projects</h2>
+      <p id="dashboard-status" role="status" aria-live="polite">Loading projects…</p>
+    </main>
+
+    <script>
+      (() => {
+        const dashboard = document.querySelector(".dashboard");
+        const statusMessage = document.querySelector("#dashboard-status");
+
+        const showMessage = (message, isError = false) => {
+          statusMessage.textContent = message;
+          statusMessage.setAttribute("role", isError ? "alert" : "status");
+        };
+
+        const addText = (parent, tagName, className, text) => {
+          const element = document.createElement(tagName);
+          if (className) element.className = className;
+          element.textContent = text;
+          parent.appendChild(element);
+          return element;
+        };
+
+        const renderProjects = (projects) => {
+          if (!Array.isArray(projects) || projects.length === 0) {
+            showMessage("No projects yet.");
+            return;
+          }
+
+          statusMessage.remove();
+          const fragment = document.createDocumentFragment();
+
+          projects.forEach((project, index) => {
+            const card = document.createElement("article");
+            card.className = "project-card";
+            card.setAttribute("aria-labelledby", `project-${index}-name`);
+
+            const name = String(project?.name || "Unnamed project");
+            addText(card, "h3", "project-card__name", name).id = `project-${index}-name`;
+
+            const details = document.createElement("dl");
+            const fields = [
+              ["Owner", project?.owner || "Unassigned", "owner"],
+              ["Status", project?.status || "Unknown", "status"],
+              ["Recent activity", project?.recentActivity || "No recent updates", "activity"],
+              ["Priority", project?.priority || "Unspecified", "priority"]
+            ];
+
+            fields.forEach(([label, value, fieldClass]) => {
+              addText(details, "dt", `project-card__label project-card__label--${fieldClass}`, label);
+              addText(details, "dd", `project-card__value project-card__value--${fieldClass}`, String(value));
+            });
+            card.appendChild(details);
+            fragment.appendChild(card);
+          });
+
+          dashboard.appendChild(fragment);
+        };
+
+        fetch("project-data.json")
+          .then((response) => {
+            if (!response.ok) throw new Error(`Project data request failed (${response.status})`);
+            return response.json();
+          })
+          .then((data) => renderProjects(data.projects))
+          .catch((error) => {
+            console.error("Unable to load project data:", error);
+            showMessage("Projects could not be loaded. Please try again later.", true);
+          });
+      })();
+    </script>
+  </body>
+</html>
